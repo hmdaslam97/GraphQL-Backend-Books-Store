@@ -8,7 +8,11 @@ const {
     GraphQLInt, 
     GraphQLNonNull
 } = require('graphql')
+
+const cors = require('cors');
+
 const app = express();
+app.use(cors());
 
 const authors = [
     { id: 1, name: 'J.K. Rowling' },
@@ -76,6 +80,14 @@ const RootQueryType = new GraphQLObjectType({
             type: new GraphQLList(BookType),
             description: 'List of All Books',
             resolve: () => books
+        },
+        author:{
+            type: AuthorType,
+            description: 'A Single Author',
+            args: {
+                id: { type: GraphQLInt }
+            },
+            resolve: (parent, args) => authors.find(author => author.id === args.id)
         },
         authors:{
             type: new GraphQLList(AuthorType),
